@@ -1,0 +1,19 @@
+eslint .*:[[:space:]]*['"]off["']
+\/[\/\*][[:space:]]*eslint-disable.*\*\/
+phpcs:ignore WordPress.Security
+sf:SOQLInjection
+ApexSOQLInjection
+ApexBadCrypto
+ApexCRUDViolation
+ApexDangerousMethods
+ApexInsecureEndpoint
+ApexOpenRedirect
+ApexSharingViolations
+ApexSuggestUsingNamedCred
+ApexXSSFromEscapeFalse
+ApexXSSFromURLParam
+(#|//)[[:space:]]+nosemgrep
+#[[:space:]]*rubocop:disable.*
+#pragma warning disable EF1000
+@codingStandardsIgnore
+#[[:space:]]*nosec

@@ -1,0 +1,30 @@
+# Dotnet XSS
+[Rr]esponse.[Ww]rite[[:space:]]*\(
+<%[[:space:]]*=[[:space:]]*[\_a-zA-Z0-9][^\%]+
+innerText[[:space:]]*=[^\;]+\+
+innerHTML[[:space:]]*=[^\;]+\+
+[Vv]alidate[Rr]equest=[\'\"]?false[\'\"]?
+URL\.Query\(\).*
+QueryUnescape\(.*
+# Java xss signatures
+<%=.*[Rr]equest\.
+response.sendRedirect[[:space:]]*\(.*[Rr]equest.*\)
+<c:out.*\$\{param
+renderToString[[:space:]]*\(
+to_html[[:space:]]*\(
+\.render[[:space:]]*\(
+# Perl xss signatures
+print[[:space:]]*.*\$.*->param\(?.*\)?
+# PHP xss signatures
+echo[[:space:]]+.*\$(_ENV|_GET|_POST|_COOKIE|_REQUEST|_SERVER|HTTP|http).*
+print[[:space:]]+.*\$(_ENV|_GET|_POST|_COOKIE|_REQUEST|_SERVER|HTTP|http).*
+print_r([[:space:]]*\(|[[:space:]]+).*\)?\$(_ENV|_GET|_POST|_COOKIE|_REQUEST|_SERVER|HTTP|http).*
+\<[\?\%]\=\$(_ENV|_GET|_POST|_COOKIE|_REQUEST|_SERVER|HTTP|http)
+I18n.t[[:space:]]*\(['"][^'"]+['"][[:space:]]*,[[:space:]]*query:[[:space:]]*@.*
+render[[:space:]]+:?(text|plain):?.*#\{[^\}]+\}
+render[[:space:]]+[^:]+:.*\#\{[^\}]+
+render.*params?\[
+<%=[[:space:]]*[Pp][Aa][Rr][Aa][Mm]
+<%=[[:space:]]*[Cc][Oo][Oo][Kk][Ii][Ee]
+<%=[[:space:]]*@[A-Za-z0-9]+
+escape_html_entities_in_json[[:space:]]*=[[:space:]]*[Ff][Aa][Ll][Ss][Ee]
